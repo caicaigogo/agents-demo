@@ -31,6 +31,7 @@ class HelloAgentsLLM:
         """
         print(f"🧠 正在调用 {self.model} 模型...")
         try:
+            print("llm input messages:\n" + "=" * 40 + '\n' + f"{messages}\n" + "=" * 40)
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
@@ -46,7 +47,9 @@ class HelloAgentsLLM:
                 print(content, end="", flush=True)
                 collected_content.append(content)
             print()  # 在流式输出结束后换行
-            return "".join(collected_content)
+            llm_output = "".join(collected_content)
+            print("llm output :\n" + "=" * 40 + '\n' + f"{llm_output}\n" + "=" * 40)
+            return llm_output
 
         except Exception as e:
             print(f"❌ 调用LLM API时发生错误: {e}")
